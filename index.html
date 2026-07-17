@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Quantum AI Hub · MindTech Industries</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #00B4D8;
+            --primary-dark: #0096C7;
+            --primary-glow: rgba(0, 180, 216, 0.4);
+            --secondary: #00F5D4;
+            --quantum: #8A2BE2;
+            --quantum-glow: rgba(138, 43, 226, 0.5);
+            --success: #00FF88;
+            --danger: #EF476F;
+            --warning: #FFD166;
+            --dark-bg: #05080F;
+            --dark-card: #0A0F1A;
+            --glass-border: rgba(0, 180, 216, 0.15);
+            --text-primary: #E8EDF5;
+            --text-secondary: #8A99B0;
+            --font-exo: 'Exo 2', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-exo);
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .glass {
+            background: rgba(15, 25, 45, 0.35);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .glass:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(0, 180, 216, 0.1);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo-area img {
+            height: 55px;
+            width: auto;
+            filter: drop-shadow(0 0 20px rgba(0, 180, 216, 0.3));
+        }
+
+        .brand-text h1 {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--quantum));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .brand-text p {
+            font-size: 10px;
+            color: var(--text-secondary);
+            letter-spacing: 3px;
+            font-family: var(--font-mono);
+        }
+
+        .quantum-badge {
+            background: rgba(138, 43, 226, 0.15);
+            border: 1px solid var(--quantum);
+            border-radius: 60px;
+            padding: 8px 18px;
+            font-size: 10px;
+            font-family: var(--font-mono);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 20px var(--quantum-glow);
+        }
+
+        /* ===== HERO STATS ===== */
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            text-align: center;
+            padding: 24px 30px;
+            margin-bottom: 30px;
+        }
+
+        .hero-stat {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .hero-stat span {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 18px;
+            display: block;
+        }
+
+        .hero-stat .label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* ===== MAIN GRID ===== */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(15, 25, 45, 0.35);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(0, 180, 216, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .card-header i {
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .card .btn {
+            background: linear-gradient(135deg, var(--quantum), var(--primary));
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: var(--font-exo);
+            font-size: 13px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .card .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--quantum-glow);
+        }
+
+        .card .btn-secondary {
+            background: rgba(0, 180, 216, 0.15);
+            border: 1px solid var(--glass-border);
+            padding: 12px 24px;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: var(--font-exo);
+            font-size: 13px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .card .btn-secondary:hover {
+            background: rgba(0, 180, 216, 0.3);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .result-box {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 16px;
+            padding: 16px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-secondary);
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 250px;
+            overflow-y: auto;
+            margin-top: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .result-box .label {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .result-box .error {
+            color: var(--danger);
+        }
+
+        .result-box .success {
+            color: var(--success);
+        }
+
+        .spinner {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ===== ACTIVITY LOG ===== */
+        .log-container {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 16px;
+            padding: 16px;
+            max-height: 150px;
+            overflow-y: auto;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .log-entry {
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .log-entry.success { color: var(--success); }
+        .log-entry.error { color: var(--danger); }
+        .log-entry.quantum { color: var(--secondary); }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            border-top: 1px solid var(--glass-border);
+            padding-top: 30px;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .footer-logos img {
+            height: 40px;
+            width: auto;
+            opacity: 0.7;
+            transition: opacity 0.3s, transform 0.3s;
+            filter: grayscale(20%);
+        }
+
+        .footer-logos img:hover {
+            opacity: 1;
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        .footer-text {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .footer-text a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .logo-area {
+                flex-direction: column;
+            }
+            .hero-stats {
+                gap: 20px;
+                padding: 20px;
+            }
+            .footer-logos {
+                gap: 16px;
+            }
+            .footer-logos img {
+                height: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-area img {
+                height: 40px;
+            }
+            .brand-text h1 {
+                font-size: 18px;
+            }
+            .hero-stat span {
+                font-size: 15px;
+            }
+            .footer-logos img {
+                height: 24px;
+            }
+            .card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header glass">
+            <div class="logo-area">
+                <img src="https://i.postimg.cc/zXW78GNH/Mind-Tech-Transparent-Logo.png" alt="MindTech Industries">
+                <div class="brand-text">
+                    <h1>Quantum AI Hub</h1>
+                    <p>CHSH S=2.76 · IBM Verified · African Quantum AI</p>
+                </div>
+            </div>
+            <div class="quantum-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>SA 2026/05142 · ENSafrica</span>
+            </div>
+        </header>
+
+        <!-- ===== HERO STATS ===== -->
+        <div class="hero-stats glass">
+            <div class="hero-stat">
+                <span>2.76</span>
+                <div class="label">CHSH S · Bell Violation</div>
+            </div>
+            <div class="hero-stat">
+                <span>98.4%</span>
+                <div class="label">Quantum Correlation</div>
+            </div>
+            <div class="hero-stat">
+                <span>38%</span>
+                <div class="label">Above Classical Limit</div>
+            </div>
+            <div class="hero-stat">
+                <span>156</span>
+                <div class="label">IBM Qubits · Kingston</div>
+            </div>
+        </div>
+
+        <!-- ===== MAIN GRID ===== -->
+        <div class="main-grid">
+
+            <!-- Card 1: Quantum Status -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-atom"></i>
+                    <h3>Quantum Status</h3>
+                </div>
+                <button class="btn" onclick="fetchQuantumStatus()">
+                    <i class="fas fa-sync-alt"></i> Get Quantum Badge
+                </button>
+                <div id="statusResult" class="result-box">
+                    <span class="label">Ready:</span> Click the button to fetch quantum status.
+                </div>
+            </div>
+
+            <!-- Card 2: Climate Intelligence -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h3>Climate Intelligence</h3>
+                </div>
+                <button class="btn" onclick="fetchClimate()">
+                    <i class="fas fa-chart-line"></i> Get Forecast
+                </button>
+                <div id="climateResult" class="result-box">
+                    <span class="label">Ready:</span> Click the button to get a climate forecast.
+                </div>
+            </div>
+
+            <!-- Card 3: Biodiversity Protection -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Biodiversity Protection</h3>
+                </div>
+                <button class="btn" onclick="fetchBiodiversity()">
+                    <i class="fas fa-paw"></i> Track Biodiversity
+                </button>
+                <div id="biodiversityResult" class="result-box">
+                    <span class="label">Ready:</span> Click the button to track biodiversity.
+                </div>
+            </div>
+
+            <!-- Card 4: Agricultural Resilience -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Agricultural Resilience</h3>
+                </div>
+                <button class="btn" onclick="fetchAgriculture()">
+                    <i class="fas fa-tractor"></i> Get Crop Advisory
+                </button>
+                <div id="agricultureResult" class="result-box">
+                    <span class="label">Ready:</span> Click the button to get crop advisory.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== ACTIVITY LOG ===== -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-list"></i>
+                <h3>Activity Log</h3>
+                <span style="font-size:10px; color:var(--text-secondary); font-family:var(--font-mono); margin-left:auto;">Live</span>
+            </div>
+            <div id="activityLog" class="log-container">
+                <div class="log-entry quantum">⚛️ Quantum AI Hub · Online</div>
+                <div class="log-entry">📡 Connected to quantum-utility-backend.onrender.com</div>
+                <div class="log-entry">💡 Click a button to run a query</div>
+            </div>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="footer">
+            <div class="footer-logos">
+                <img src="https://i.postimg.cc/zXW78GNH/Mind-Tech-Transparent-Logo.png" alt="MindTech Industries">
+                <img src="https://i.postimg.cc/RFQfK9k5/os-finallogo-removebg-preview.png" alt="MQOS">
+                <img src="https://i.postimg.cc/QtyvGF3B/Quantum-AI-image-logo-removebg-preview.png" alt="Quantum AI">
+                <img src="https://i.postimg.cc/44m1NBFY/Entangle-Guard-New-Logo-image-3-removebg-preview.png" alt="EntangleGuard">
+                <img src="https://i.postimg.cc/yYPDHtky/Luvuno-Quantum-Chat-image-removebg-preview.png" alt="Luvuno">
+                <img src="https://i.postimg.cc/8zVP7V0t/cleanmachine-image-removebg-preview.png" alt="CleanMachine">
+                <img src="https://i.postimg.cc/xChQNR81/Bothlaleng-logo-image-removebg-preview.png" alt="Bothlaleng">
+                <img src="https://i.postimg.cc/htsfwnX3/ngx-FWLLKHn-Ueq-Kn90w-u-removebg-preview.png" alt="MoleculeMind">
+                <img src="https://i.postimg.cc/8PNSz17S/Quantum-INTERNERT-logo-(1).png" alt="Quantum Internet">
+            </div>
+            <div class="footer-text">
+                © 2026 MindTech Industries · SA Patent 2026/05142 · ENSafrica Matter 0564929<br>
+                CHSH S=2.76 · 98.4% · IBM Job: d8uhvl4bp3hs738628cg · African Quantum AI
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // ============================================================
+        // QUANTUM AI HUB — FRONTEND
+        // ============================================================
+
+        const API_BASE = 'https://quantum-utility-backend.onrender.com';
+
+        // ===== PARTICLES =====
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 55, density: { enable: true, value_area: 1000 } },
+                color: { value: ['#00B4D8', '#00F5D4', '#8A2BE2'] },
+                shape: { type: 'circle' },
+                opacity: { value: 0.25, random: true },
+                size: { value: 2.5, random: true },
+                line_linked: { enable: true, distance: 150, color: '#00B4D8', opacity: 0.08, width: 0.8 },
+                move: { enable: true, speed: 0.7, direction: 'none', random: true }
+            },
+            interactivity: {
+                events: { onhover: { enable: true, mode: 'repulse' } }
+            }
+        });
+
+        // ===== LOGGING =====
+        function log(message, type = 'info') {
+            const logEl = document.getElementById('activityLog');
+            const time = new Date().toLocaleTimeString();
+            const colors = {
+                info: '',
+                success: 'success',
+                error: 'error',
+                quantum: 'quantum'
+            };
+            const cls = colors[type] || '';
+            logEl.innerHTML += `<div class="log-entry ${cls}">[${time}] ${message}</div>`;
+            logEl.scrollTop = logEl.scrollHeight;
+            if (logEl.children.length > 20) {
+                logEl.removeChild(logEl.children[0]);
+            }
+        }
+
+        function showResult(elementId, content, isError = false) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.innerHTML = isError
+                ? `<span class="error">❌ ${content}</span>`
+                : `<span class="success">✅ ${content}</span>`;
+        }
+
+        function showResponse(elementId, data) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.innerHTML = `<span class="label">Response:</span>\n${JSON.stringify(data, null, 2)}`;
+        }
+
+        function setLoading(button) {
+            const original = button.innerHTML;
+            button.disabled = true;
+            button.innerHTML = '<i class="fas fa-spinner spinner"></i> Loading...';
+            return original;
+        }
+
+        function resetLoading(button, original) {
+            button.disabled = false;
+            button.innerHTML = original;
+        }
+
+        // ===== API CALLS =====
+        async function apiCall(endpoint, method = 'GET', body = null) {
+            const options = {
+                method,
+                headers: { 'Content-Type': 'application/json' }
+            };
+            if (body) options.body = JSON.stringify(body);
+            const response = await fetch(`${API_BASE}${endpoint}`, options);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return await response.json();
+        }
+
+        // ===== FETCH QUANTUM STATUS =====
+        async function fetchQuantumStatus() {
+            const btn = document.querySelector('.card .btn');
+            const original = setLoading(btn);
+            log('⚛️ Fetching quantum status...', 'quantum');
+            try {
+                const data = await apiCall('/api/quantum/status');
+                showResponse('statusResult', data);
+                log('✅ Quantum status fetched successfully', 'success');
+            } catch (e) {
+                showResult('statusResult', 'Error: ' + e.message, true);
+                log('❌ Failed to fetch quantum status: ' + e.message, 'error');
+            }
+            resetLoading(btn, original);
+        }
+
+        // ===== FETCH CLIMATE =====
+        async function fetchClimate() {
+            const btn = document.querySelectorAll('.card .btn')[1];
+            const original = setLoading(btn);
+            log('🌍 Fetching climate forecast...', 'quantum');
+            try {
+                const data = await apiCall('/api/climate/forecast', 'POST', {
+                    location: 'Johannesburg',
+                    forecast_days: 5
+                });
+                showResponse('climateResult', data);
+                log('✅ Climate forecast fetched successfully', 'success');
+            } catch (e) {
+                showResult('climateResult', 'Error: ' + e.message, true);
+                log('❌ Failed to fetch climate: ' + e.message, 'error');
+            }
+            resetLoading(btn, original);
+        }
+
+        // ===== FETCH BIODIVERSITY =====
+        async function fetchBiodiversity() {
+            const btn = document.querySelectorAll('.card .btn')[2];
+            const original = setLoading(btn);
+            log('🌿 Tracking biodiversity...', 'quantum');
+            try {
+                const data = await apiCall('/api/biodiversity/track', 'POST', {
+                    region: 'Kruger'
+                });
+                showResponse('biodiversityResult', data);
+                log('✅ Biodiversity data fetched successfully', 'success');
+            } catch (e) {
+                showResult('biodiversityResult', 'Error: ' + e.message, true);
+                log('❌ Failed to fetch biodiversity: ' + e.message, 'error');
+            }
+            resetLoading(btn, original);
+        }
+
+        // ===== FETCH AGRICULTURE =====
+        async function fetchAgriculture() {
+            const btn = document.querySelectorAll('.card .btn')[3];
+            const original = setLoading(btn);
+            log('🌾 Getting crop advisory...', 'quantum');
+            try {
+                const data = await apiCall('/api/agriculture/advisory', 'POST', {
+                    crop: 'maize',
+                    region: 'Mpumalanga'
+                });
+                showResponse('agricultureResult', data);
+                log('✅ Crop advisory fetched successfully', 'success');
+            } catch (e) {
+                showResult('agricultureResult', 'Error: ' + e.message, true);
+                log('❌ Failed to fetch agriculture: ' + e.message, 'error');
+            }
+            resetLoading(btn, original);
+        }
+
+        // ===== INIT =====
+        log('⚛️ Quantum AI Hub · Online', 'quantum');
+        log('📡 Connected to: ' + API_BASE, 'info');
+        log('💡 Click a button to run a query', 'info');
+
+        console.log('⚛️ Quantum AI Hub · CHSH S=2.76');
+        console.log('   Backend: ' + API_BASE);
+    </script>
+</body>
+</html>
